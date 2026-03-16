@@ -1,0 +1,25 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model StockData {
+  id             String   @id @default(cuid())
+  symbol         String   @unique
+  lastPrice      Float
+  prevClose      Float
+  price5MinAgo   Float?
+  volume         Int
+  avgVolume5Days Int?     // Can be updated periodically
+  buyQty         Int
+  sellQty        Int
+  oiStrength     Float?   // Keeping generic
+  updatedAt      DateTime @updatedAt
+  
+  @@index([symbol])
+}
